@@ -1,0 +1,15 @@
+name: Vehicle database evaluation
+on:
+  push:
+    branches: [data-evaluation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and evaluate database
+        run: python3 evaluate.py
